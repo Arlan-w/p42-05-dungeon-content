@@ -8,7 +8,8 @@ public class Game
     public Monster[] Monsters { get; }
     public FloorItem[] Loot { get; }            // предметы на полу
     public Shop Shop { get; }
-    public int Turn { get; private set; }       // сколько ходов сделано
+    public int Turn { get; private set; }
+    public int KilledMonsters { get; private set; }     // сколько ходов сделано
     public bool IsWon { get; private set; }     // игрок дошёл до выхода
 
     // Игра закончена: победа или игрок погиб.
@@ -121,8 +122,15 @@ public class Game
     }
 
     // Игрок дошёл до выхода.
-    public void Win()
-    {
-        IsWon = true;
-    }
+// Игрок убил монстра.
+public void RegisterKill()
+{
+    KilledMonsters++;
+}
+
+// Игрок дошёл до выхода.
+public void Win()
+{
+    IsWon = true;
+}
 }

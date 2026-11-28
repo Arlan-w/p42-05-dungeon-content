@@ -20,7 +20,14 @@ public static class Actions
 
         Monster monster = game.FindMonsterAt(newX, newY);
         if (monster != null)
-            return Combat.PlayerAttacks(player, monster);
+{
+    string result = Combat.PlayerAttacks(player, monster);
+
+    if (!monster.IsAlive)
+        game.RegisterKill();
+
+    return result;
+}
 
         bool isExit = game.Map.IsExit(newX, newY);
         if (isExit && !player.Bag.Has(Item.Key))
